@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Challenge Portfolio</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        input, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+
+        .result { font-weight: bold; text-align: center; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 4px; }
+        
+        /* Color Mixer Specific */
+        .color-box { height: 100px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <div class="grid">
+        <div class="card">
+            <h2>1. BMI Calculator</h2>
+            <input type="number" id="weight" placeholder="Weight (kg)">
+            <input type="number" id="height" placeholder="Height (cm)">
+            <button onclick="calcBMI()">Calculate BMI</button>
+            <div id="bmiResult" class="result">Enter values</div>
+        </div>
+
+        <div class="card">
+            <h2>2. Digit Counter</h2>
+            <input type="text" id="digitInput" placeholder="Type letters and numbers..." oninput="countDigits()">
+            <div id="digitResult" class="result">0 digits found</div>
+        </div>
+
+        <div class="card">
+            <h2>3. Phone Formatter</h2>
+            <input type="text" id="phone" placeholder="(555) 555-5555" maxlength="14">
+            <div id="phoneDisplay" class="result">No number entered</div>
+        </div>
+
+        <div class="card">
+            <h2>4. RGB Color Mixer</h2>
+            <div id="colorPreview" class="color-box" style="background: rgb(128, 128, 128);"></div>
+            R: <input type="range" id="r" min="0" max="255" value="128" oninput="mixColor()">
+            G: <input type="range" id="g" min="0" max="255" value="128" oninput="mixColor()">
+            B: <input type="range" id="b" min="0" max="255" value="128" oninput="mixColor()">
+            <div id="rgbText" class="result">rgb(128, 128, 128)</div>
+        </div>
+    </div>
+
+    <script>
+        
+        function calcBMI() {
+            const w = document.getElementById('weight').value;
+            const h = document.getElementById('height').value / 100; // Convert cm to meters
+            if(w && h) {
+                const bmi = (w / (h * h)).toFixed(2);
+                document.getElementById('bmiResult').innerText = "Your BMI:" + bmi;
+            }
+        }
+
+        function countDigits() {
+            const val = document.getElementById('digitInput').value;
+            const digits = val.match(/\d/g);
+            const count = digits ? digits.length : 0;
+            document.getElementById('digitResult').innerText = count + " digits found";
+        }
+
+        document.getElementById('phone').addEventListener('input', (e) => {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+            document.getElementById('phoneDisplay').innerText = e.target.value || "No number entered";
+        });
+
+        function mixColor() {
+            const r = document.getElementById('r').value;
+            const g = document.getElementById('g').value;
+            const b = document.getElementById('b').value;
+            const color = rgb(r,g,b);
+            document.getElementById('colorPreview').style.background = color;
+            document.getElementById('rgbText').innerText = color;
+        }
+    </script>
+</body>
+</html>
